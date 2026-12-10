@@ -1,0 +1,596 @@
+```html  
+<!DOCTYPE html>  
+<html lang="sv">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+  <title>Better Together ❤️</title>  
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">  
+  <style>  
+    :root {  
+      --bg: #FFF1EC;  
+      --bg-grad: linear-gradient(180deg, #FFE6DF 0%, #FFF7F4 100%);  
+      --card: #FFFFFF;  
+      --plum: #4A1525;  
+      --rose: #C85A72;  
+      --rosegold: #D99B82;  
+      --blush: #FDE2E4;  
+      --text: #3A1D26;  
+      --muted: #916B75;  
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'DM Sans', sans-serif; }
+
+    body {  
+      background: #2D111A;  
+      display: flex;  
+      justify-content: center;  
+      min-height: 100vh;  
+      color: var(--text);  
+    }
+
+    .phone-frame {  
+      width: 100%;  
+      max-width: 420px;  
+      background: var(--bg-grad);  
+      min-height: 100vh;  
+      display: flex;  
+      flex-direction: column;  
+      position: relative;  
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);  
+    }
+
+    header {  
+      background: linear-gradient(135deg, #4A1525 0%, #8E2D46 60%, #C85A72 100%);  
+      color: #FFF;  
+      padding: 30px 22px 26px;  
+      text-align: left;  
+      border-bottom-right-radius: 36px;  
+      box-shadow: 0 8px 24px rgba(74, 21, 37, 0.25);  
+    }
+
+    .badge {  
+      display: inline-block;  
+      background: rgba(255,255,255,0.18);  
+      padding: 4px 12px;  
+      border-radius: 20px;  
+      font-size: 0.72rem;  
+      letter-spacing: 1px;  
+      text-transform: uppercase;  
+      margin-bottom: 8px;  
+      backdrop-filter: blur(4px);  
+    }
+
+    header h1 {  
+      font-family: 'Cormorant Garamond', serif;  
+      font-size: 2rem;  
+      font-weight: 700;  
+      letter-spacing: 0.5px;  
+    }
+
+    header p {  
+      font-size: 0.88rem;  
+      color: #FFD6DE;  
+      margin-top: 2px;  
+      font-style: italic;  
+    }
+
+    main {  
+      flex: 1;  
+      padding: 22px 18px 100px;  
+      overflow-y: auto;  
+    }
+
+    .screen { display: none; animation: slideUp 0.28s ease; }  
+    .screen.active { display: block; }
+
+    @keyframes slideUp {  
+      from { opacity: 0; transform: translateY(12px); }  
+      to { opacity: 1; transform: translateY(0); }  
+    }
+
+    .greeting {  
+      font-family: 'Cormorant Garamond', serif;  
+      font-size: 1.65rem;  
+      font-weight: 700;  
+      margin-bottom: 16px;  
+      color: var(--plum);  
+    }
+
+    .card {  
+      background: var(--card);  
+      border-radius: 24px;  
+      padding: 20px;  
+      margin-bottom: 16px;  
+      box-shadow: 0 10px 25px rgba(200, 90, 114, 0.08);  
+      border-left: 5px solid var(--rose);  
+    }
+
+    .card-highlight {  
+      background: linear-gradient(135deg, #FFF5F6 0%, #FFE8EC 100%);  
+      border-left: 5px solid var(--plum);  
+    }
+
+    .card-title {  
+      font-size: 0.72rem;  
+      text-transform: uppercase;  
+      letter-spacing: 1.4px;  
+      color: var(--rose);  
+      font-weight: 700;  
+      margin-bottom: 6px;  
+    }
+
+    .card h3 {  
+      font-family: 'Cormorant Garamond', serif;  
+      font-size: 1.35rem;  
+      color: var(--plum);  
+      margin-bottom: 6px;  
+    }
+
+    .card p { font-size: 0.92rem; line-height: 1.5; color: var(--text); }
+
+    .mood-row { display: flex; gap: 8px; margin-top: 12px; }  
+    .mood-btn {  
+      flex: 1;  
+      background: var(--blush);  
+      border: 2px solid transparent;  
+      border-radius: 16px;  
+      padding: 10px 4px;  
+      font-size: 0.75rem;  
+      font-weight: 600;  
+      color: var(--plum);  
+      cursor: pointer;  
+      display: flex;  
+      flex-direction: column;  
+      align-items: center;  
+      gap: 4px;  
+      transition: all 0.2s;  
+    }  
+    .mood-btn span { font-size: 1.3rem; }  
+    .mood-btn.selected {  
+      background: var(--plum);  
+      color: #FFF;  
+      transform: translateY(-2px);  
+    }  
+    .mood-reply {  
+      margin-top: 12px;  
+      padding: 10px 12px;  
+      background: #FFF;  
+      border-radius: 12px;  
+      font-size: 0.85rem;  
+      color: var(--plum);  
+      display: none;  
+    }
+
+    .btn {  
+      display: block;  
+      width: 100%;  
+      padding: 15px;  
+      border: none;  
+      border-radius: 50px;  
+      font-size: 0.95rem;  
+      font-weight: 700;  
+      cursor: pointer;  
+      text-align: center;  
+      transition: transform 0.15s;  
+    }  
+    .btn:active { transform: scale(0.97); }
+
+    .btn-surprise {  
+      background: linear-gradient(135deg, #C85A72, #4A1525);  
+      color: #FFF;  
+      box-shadow: 0 8px 20px rgba(200, 90, 114, 0.35);  
+      margin-top: 8px;  
+      letter-spacing: 0.5px;  
+    }
+
+    .btn-outline {  
+      background: var(--blush);  
+      color: var(--plum);  
+      margin-top: 14px;  
+      padding: 11px;  
+      font-size: 0.85rem;  
+    }
+
+    .input-group { display: flex; gap: 10px; margin-top: 10px; }  
+    .input-field { flex: 1; }  
+    .input-field label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }  
+    .input-field input {  
+      width: 100%;  
+      padding: 10px;  
+      border-radius: 12px;  
+      border: 1px solid #E8C5CD;  
+      background: #FFF9FA;  
+      color: var(--plum);  
+      font-size: 0.88rem;  
+    }
+
+    .cal-header {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      margin-bottom: 8px;  
+    }  
+    .cal-nav-btn {  
+      background: var(--blush);  
+      border: none;  
+      color: var(--plum);  
+      width: 32px;  
+      height: 32px;  
+      border-radius: 50%;  
+      font-weight: 700;  
+      cursor: pointer;  
+    }  
+    .cal-grid {  
+      display: grid;  
+      grid-template-columns: repeat(7, 1fr);  
+      gap: 7px;  
+      text-align: center;  
+      margin-top: 12px;  
+    }  
+    .cal-day-name { font-size: 0.72rem; color: var(--muted); font-weight: 700; }  
+    .cal-day {  
+      aspect-ratio: 1;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      border-radius: 12px;  
+      font-size: 0.85rem;  
+      background: #FFF5F6;  
+      cursor: pointer;  
+      font-weight: 500;  
+      position: relative;  
+    }  
+    .cal-day.empty { background: transparent; cursor: default; }  
+    .cal-day.selected-day { outline: 2px solid var(--plum); outline-offset: 1px; }  
+    .cal-mens { background: #E05365; color: #FFF; font-weight: 700; }  
+    .cal-fertil { background: #F7B2BD; color: var(--plum); font-weight: 700; }  
+    .cal-egg { background: var(--plum); color: #FFF; font-weight: 700; box-shadow: 0 0 0 2px var(--rosegold); }  
+    .cal-pms { background: #F3D5B5; color: #5C3A21; }
+
+    .note-dot {  
+      position: absolute;  
+      bottom: 3px;  
+      width: 5px;  
+      height: 5px;  
+      background: #D99B82;  
+      border-radius: 50%;  
+    }
+
+    .cal-info-box {  
+      margin-top: 14px;  
+      padding: 14px;  
+      background: var(--plum);  
+      color: #FFF;  
+      border-radius: 16px;  
+      font-size: 0.85rem;  
+    }
+
+    .note-area {  
+      margin-top: 10px;  
+      display: none;  
+    }  
+    .note-area textarea {  
+      width: 100%;  
+      padding: 10px;  
+      border-radius: 12px;  
+      border: none;  
+      margin-top: 8px;  
+      font-size: 0.85rem;  
+      resize: none;  
+      height: 60px;  
+    }  
+    .btn-save-note {  
+      background: var(--rose);  
+      color: #FFF;  
+      border: none;  
+      padding: 8px 14px;  
+      border-radius: 20px;  
+      font-size: 0.8rem;  
+      font-weight: 700;  
+      margin-top: 6px;  
+      cursor: pointer;  
+    }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 0.78rem; }  
+    .legend-item { display: flex; align-items: center; gap: 6px; }  
+    .dot { width: 11px; height: 11px; border-radius: 4px; display: inline-block; }
+
+    .pause-row {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      background: #FFF;  
+      padding: 16px 18px;  
+      border-radius: 20px;  
+      margin-bottom: 16px;  
+      box-shadow: 0 6px 18px rgba(74, 21, 37, 0.06);  
+    }  
+    .switch { position: relative; display: inline-block; width: 48px; height: 26px; }  
+    .switch input { opacity: 0; width: 0; height: 0; }  
+    .slider {  
+      position: absolute; cursor: pointer; inset: 0;  
+      background-color: #E2C6CC; transition: .3s; border-radius: 34px;  
+    }  
+    .slider:before {  
+      position: absolute; content: ""; height: 20px; width: 20px;  
+      left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%;  
+    }  
+    input:checked + .slider { background-color: var(--rose); }  
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    nav {  
+      position: fixed;  
+      bottom: 14px;  
+      left: 50%;  
+      transform: translateX(-50%);  
+      width: calc(100% - 32px);  
+      max-width: 388px;  
+      background: var(--plum);  
+      display: flex;  
+      justify-content: space-around;  
+      padding: 10px 8px;  
+      border-radius: 30px;  
+      box-shadow: 0 10px 30px rgba(74, 21, 37, 0.35);  
+    }
+
+    .nav-btn {  
+      background: none;  
+      border: none;  
+      color: #D8A7B1;  
+      font-size: 0.75rem;  
+      display: flex;  
+      flex-direction: column;  
+      align-items: center;  
+      gap: 3px;  
+      cursor: pointer;  
+      padding: 4px 14px;  
+      border-radius: 20px;  
+    }  
+    .nav-btn.active {  
+      background: rgba(255,255,255,0.15);  
+      color: #FFF;  
+      font-weight: 700;  
+    }  
+    .nav-icon { font-size: 1.25rem; }
+
+    .modal {  
+      display: none;  
+      position: fixed;  
+      inset: 0;  
+      background: rgba(45, 17, 26, 0.75);  
+      align-items: center;  
+      justify-content: center;  
+      padding: 20px;  
+      z-index: 100;  
+      backdrop-filter: blur(4px);  
+    }  
+    .modal.open { display: flex; }  
+    .modal-content {  
+      background: #FFF;  
+      padding: 28px 24px;  
+      border-radius: 28px;  
+      max-width: 340px;  
+      width: 100%;  
+      text-align: center;  
+      border-top: 6px solid var(--rose);  
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);  
+    }  
+  </style>  
+</head>  
+<body>
+
+<div class="phone-frame">  
+  <header>  
+    <div class="badge">💕 Privat för två</div>  
+    <h1>Better Together</h1>  
+    <p>Two hearts. One mission. Lots of fun.</p>  
+  </header>
+
+  <main>  
+    <section id="home" class="screen active">  
+      <div class="greeting">Hej på er två! 🥰</div>
+
+      <div class="card card-highlight">  
+        <div class="card-title">Dagens kärleksläge</div>  
+        <h3>Extra närhet i luften ✨</h3>  
+        <p>Ikväll rekommenderas extra mycket närhet, tända ljus och lite mindre skärmtid. Du har blivit informerad. 😏</p>  
+      </div>
+
+      <div class="card">  
+        <div class="card-title">Hur känns det idag?</div>  
+        <div class="mood-row">  
+          <button class="mood-btn" onclick="setMood(this, 'Mysig 🥰: Perfekt dag för en lång kram i soffan!')"><span>🥰</span>Mysig</button>  
+          <button class="mood-btn" onclick="setMood(this, 'Busig 😏: Okej då... vi skickar en hemlig pik till din partner!')"><span>😏</span>Busig</button>  
+          <button class="mood-btn" onclick="setMood(this, 'Trött 😴: Inga krav ikväll. Bara vila och ta hand om varandra.')"><span>😴</span>Trött</button>  
+          <button class="mood-btn" onclick="setMood(this, 'Choklad 🍫: Nödläge! Chokladagenten bör kallas in omedelbart.')"><span>🍫</span>Sugen</button>  
+        </div>  
+        <div id="mood-reply" class="mood-reply"></div>  
+      </div>
+
+      <div class="card">  
+        <div class="card-title">Ditt hemliga uppdrag</div>  
+        <h3 id="mission-title">Chokladagenten 🍫</h3>  
+        <p id="mission-desc">Köp choklad på vägen hem. Det är inte en fråga.</p>  
+        <button class="btn btn-outline" onclick="nextMission()">Byt uppdrag 🔄</button>  
+      </div>
+
+      <button class="btn btn-surprise" onclick="showSurprise()">ÖVERRASKA MIG! 🎁</button>  
+    </section>
+
+    <section id="calendar" class="screen">  
+      <div class="greeting">Gemensam kalender 📅</div>
+
+      <div class="card">  
+        <div class="card-title">Din cykel</div>  
+        <div class="input-group">  
+          <div class="input-field">  
+            <label>Första mensdagen</label>  
+            <input type="date" id="cycle-start" onchange="saveCycle()">  
+          </div>  
+          <div class="input-field" style="max-width: 110px;">  
+            <label>Cykellängd</label>  
+            <input type="number" id="cycle-length" value="28" min="20" max="45" onchange="saveCycle()">  
+          </div>  
+        </div>  
+      </div>
+
+      <div class="card">  
+        <div class="cal-header">  
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>  
+          <div class="card-title" id="cal-month-title" style="margin:0; font-size:0.85rem;">December 2026</div>  
+          <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>  
+        </div>  
+        <p style="font-size: 0.78rem; color: var(--muted); text-align:center;">Peka på en dag för detaljer & anteckning.</p>
+
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <div class="cal-info-box">  
+          <div id="cal-info-text">Peka på valfri dag ovan!</div>  
+          <div id="note-area" class="note-area">  
+            <textarea id="day-note-input" placeholder="Skriv en egen anteckning för den här dagen..."></textarea>  
+            <button class="btn-save-note" onclick="saveNote()">Spara anteckning 💾</button>  
+          </div>  
+        </div>
+
+        <div class="legend">  
+          <div class="legend-item"><span class="dot" style="background:#E05365;"></span> Mens</div>  
+          <div class="legend-item"><span class="dot" style="background:#F7B2BD;"></span> Fertila</div>  
+          <div class="legend-item"><span class="dot" style="background:var(--plum);"></span> Ägglossning</div>  
+          <div class="legend-item"><span class="dot" style="background:#F3D5B5;"></span> PMS</div>  
+        </div>  
+      </div>  
+    </section>
+
+    <section id="missions" class="screen">  
+      <div class="greeting">Hemliga uppdrag 🕵️‍♀️</div>
+
+      <div class="pause-row">  
+        <div>  
+          <strong style="font-size: 0.9rem; color: var(--plum);">Pausa uppdrag & notiser</strong>  
+          <div style="font-size: 0.75rem; color: var(--muted);">När ni bara vill ta det lugnt</div>  
+        </div>  
+        <label class="switch">  
+          <input type="checkbox" id="pause-toggle" onchange="togglePause()">  
+          <span class="slider"></span>  
+        </label>  
+      </div>
+
+      <div id="missions-list">  
+        <div class="card">  
+          <div class="card-title">Aktivt uppdrag</div>  
+          <h3>Kysskuppen 💋</h3>  
+          <p>Överraska din partner med en puss. Minst en. Helst många.</p>  
+        </div>  
+        <div class="card">  
+          <div class="card-title">Kvällens tips</div>  
+          <h3>Operation mysbyxor 😏</h3>  
+          <p>Ikväll rekommenderas snyggare klädsel. Ta med choklad och gör dig redo.</p>  
+        </div>  
+        <div class="card">  
+          <div class="card-title">Romantisk utmaning</div>  
+          <h3>Myschefen 🕯️</h3>  
+          <p>Ljus, mys och lite mindre skärmtid. Du vet vad du ska göra.</p>  
+        </div>  
+      </div>  
+    </section>  
+  </main>
+
+  <nav>  
+    <button class="nav-btn active" onclick="switchTab('home', this)">  
+      <span class="nav-icon">🏠</span>Hem  
+    </button>  
+    <button class="nav-btn" onclick="switchTab('calendar', this)">  
+      <span class="nav-icon">📅</span>Kalender  
+    </button>  
+    <button class="nav-btn" onclick="switchTab('missions', this)">  
+      <span class="nav-icon">🎁</span>Uppdrag  
+    </button>  
+  </nav>  
+</div>
+
+<div id="surprise-modal" class="modal" onclick="closeSurprise()">  
+  <div class="modal-content" onclick="event.stopPropagation()">  
+    <div class="card-title">Överraskning! 🎉</div>  
+    <h3 id="surprise-title" style="color:var(--plum); margin-bottom:10px;"></h3>  
+    <p id="surprise-text" style="margin-bottom:20px;"></p>  
+    <button class="btn btn-surprise" onclick="closeSurprise()">Antaget! ❤️</button>  
+  </div>  
+</div>
+
+<script>  
+  let viewDate = new Date();  
+  let selectedDateStr = null;  
+  const monthNames = ["Januari", "Februari", "Mars", "April", "Maj", "Juni", "Juli", "Augusti", "September", "Oktober", "November", "December"];
+
+  function initCalendar() {  
+    const savedStart = localStorage.getItem('bt_cycleStart') || new Date().toISOString().split('T')[0];  
+    const savedLen = localStorage.getItem('bt_cycleLength') || 28;  
+    document.getElementById('cycle-start').value = savedStart;  
+    document.getElementById('cycle-length').value = savedLen;  
+    renderCalendar();  
+  }
+
+  function saveCycle() {  
+    localStorage.setItem('bt_cycleStart', document.getElementById('cycle-start').value);  
+    localStorage.setItem('bt_cycleLength', document.getElementById('cycle-length').value);  
+    renderCalendar();  
+  }
+
+  function changeMonth(dir) {  
+    viewDate.setMonth(viewDate.getMonth() + dir);  
+    renderCalendar();  
+  }
+
+  function renderCalendar() {  
+    const year = viewDate.getFullYear();  
+    const month = viewDate.getMonth();  
+    document.getElementById('cal-month-title').innerText = monthNames[month] + " " + year;
+
+    const grid = document.getElementById('cal-grid');  
+    grid.innerHTML = '<div class="cal-day-name">M</div><div class="cal-day-name">T</div><div class="cal-day-name">O</div><div class="cal-day-name">T</div><div class="cal-day-name">F</div><div class="cal-day-name">L</div><div class="cal-day-name">S</div>';
+
+    const firstDay = new Date(year, month, 1).getDay();  
+    const startOffset = firstDay === 0 ? 6 : firstDay - 1;  
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < startOffset; i++) {  
+      grid.innerHTML += '<div class="cal-day empty"></div>';  
+    }
+
+    const cycleStart = new Date(document.getElementById('cycle-start').value + "T00:00:00");  
+    const cycleLen = parseInt(document.getElementById('cycle-length').value) || 28;  
+    const ovDay = cycleLen - 14;  
+    const notes = JSON.parse(localStorage.getItem('bt_notes') || '{}');
+
+    for (let d = 1; d <= daysInMonth; d++) {  
+      const current = new Date(year, month, d);  
+      const dateStr = year + "-" + String(month + 1).padStart(2, '0') + "-" + String(d).padStart(2, '0');  
+      const diffDays = Math.floor((current - cycleStart) / (1000 * 60 * 60 * 24));  
+      const cycleDay = ((diffDays % cycleLen) + cycleLen) % cycleLen + 1;
+
+      let cls = "cal-day";  
+      let status = "Lugn dag i cykeln ✨";
+
+      if (cycleDay >= 1 && cycleDay <= 4) {  
+        cls += " cal-mens"; status = "Mensdag – ta det lugnt och var extra snälla ❤️";  
+      } else if (cycleDay === ovDay) {  
+        cls += " cal-egg"; status = "Beräknad ägglossning! 🌟 Toppläge för kärlek.";  
+      } else if (cycleDay >= ovDay - 5 && cycleDay <= ovDay + 1) {  
+        cls += " cal-fertil"; status = "Fertil dag! Extra närhet rekommenderas 😏";  
+      } else if (cycleDay >= cycleLen - 4) {  
+        cls += " cal-pms"; status = "PMS-zon: Kramar rekommenderas. Diskbråk förbjudna 😂";  
+      }
+
+      if (selectedDateStr === dateStr) cls += " selected-day";  
+      const hasNote = notes[dateStr] ? '<span class="note-dot"></span>' : '';
+
+      const dayEl = document.createElement('div');  
+      dayEl.className = cls;  
+      dayEl.innerHTML = d + hasNote;  
+      dayEl.onclick = () => selectDay(dateStr, d + " " + monthNames[month].toLowerCase() + ": " + status);  
+      grid.appendChild(dayEl);  
+    }  
+  }
+
+  fun
