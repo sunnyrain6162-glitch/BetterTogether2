@@ -20,6 +20,8 @@
       --blush: var(--purple-dark);
       --text: var(--purple-light);
       --muted: var(--purple-light);
+      --heading: #FFF9FF;
+      --control-text: #F7F1FB;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'DM Sans', sans-serif; }
@@ -97,7 +99,7 @@
       font-size: 1.65rem;  
       font-weight: 700;  
       margin-bottom: 16px;  
-      color: var(--plum);  
+      color: var(--heading);
     }
 
     .card {  
@@ -118,7 +120,7 @@
       font-size: 0.72rem;  
       text-transform: uppercase;  
       letter-spacing: 1.4px;  
-      color: var(--rose);  
+      color: var(--purple-light);
       font-weight: 700;  
       margin-bottom: 6px;  
     }
@@ -126,7 +128,7 @@
     .card h3 {  
       font-family: 'Cormorant Garamond', serif;  
       font-size: 1.35rem;  
-      color: var(--plum);  
+      color: var(--heading);
       margin-bottom: 6px;  
     }
 
@@ -141,7 +143,7 @@
       padding: 10px 4px;  
       font-size: 0.75rem;  
       font-weight: 600;  
-      color: var(--plum);  
+      color: var(--control-text);
       cursor: pointer;  
       display: flex;  
       flex-direction: column;  
@@ -161,7 +163,7 @@
       background: var(--black);
       border-radius: 12px;  
       font-size: 0.85rem;  
-      color: var(--plum);  
+      color: var(--control-text);
       display: none;  
     }
 
@@ -189,7 +191,7 @@
 
     .btn-outline {  
       background: var(--blush);  
-      color: var(--plum);  
+      color: var(--control-text);
       margin-top: 14px;  
       padding: 11px;  
       font-size: 0.85rem;  
@@ -204,7 +206,7 @@
       border-radius: 12px;  
       border: 1px solid var(--purple);
       background: var(--black);
-      color: var(--plum);  
+      color: var(--control-text);
       font-size: 0.88rem;  
     }
 
@@ -217,7 +219,7 @@
     .cal-nav-btn {  
       background: var(--blush);  
       border: none;  
-      color: var(--plum);  
+      color: var(--control-text);
       width: 32px;  
       height: 32px;  
       border-radius: 50%;  
@@ -279,7 +281,9 @@
       width: 100%;  
       padding: 10px;  
       border-radius: 12px;  
-      border: none;  
+      border: 1px solid var(--purple-light);
+      background: var(--black);
+      color: var(--control-text);
       margin-top: 8px;  
       font-size: 0.85rem;  
       resize: none;  
@@ -477,7 +481,7 @@
 
       <div class="pause-row">  
         <div>  
-          <strong style="font-size: 0.9rem; color: var(--plum);">Pausa uppdrag & notiser</strong>  
+          <strong style="font-size: 0.9rem; color: var(--heading);">Pausa uppdrag & notiser</strong>
           <div style="font-size: 0.75rem; color: var(--muted);">När ni bara vill ta det lugnt</div>  
         </div>  
         <label class="switch">  
@@ -523,7 +527,7 @@
 <div id="surprise-modal" class="modal" onclick="closeSurprise()">  
   <div class="modal-content" onclick="event.stopPropagation()">  
     <div class="card-title">Överraskning! 🎉</div>  
-    <h3 id="surprise-title" style="color:var(--plum); margin-bottom:10px;"></h3>  
+    <h3 id="surprise-title" style="color:var(--heading); margin-bottom:10px;"></h3>
     <p id="surprise-text" style="margin-bottom:20px;"></p>  
     <button class="btn btn-surprise" onclick="closeSurprise()">Antaget! ❤️</button>  
   </div>  
